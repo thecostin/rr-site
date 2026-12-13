@@ -8,7 +8,9 @@ const LINKS = {
   apple: "",
 };
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// "Remove animations" on a phone: keep fades, counts and the sunrise; stop only continuous motion.
+const reduced = false;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---- Store buttons and repo links ----
 document.querySelectorAll("[data-repo]").forEach(a => {
@@ -69,7 +71,7 @@ function horizon(canvas, { level, rise }) {
     const sx = w * 0.62;
     const sy = cy - Math.sqrt(Math.max(0, r * r - (sx - cx) ** 2));
     c.clearRect(0, 0, w, h);
-    const breathe = reduced ? 1 : 1 + 0.04 * Math.sin(now / 1800);
+    const breathe = calm ? 1 : 1 + 0.04 * Math.sin(now / 1800);
     const g = c.createRadialGradient(sx, sy, 0, sx, sy, Math.max(w, h) * 0.8 * breathe);
     g.addColorStop(0, `rgba(255,236,210,${0.95 * e})`);
     g.addColorStop(0.1, `rgba(255,140,80,${0.55 * e})`);
@@ -95,8 +97,8 @@ function horizon(canvas, { level, rise }) {
   }).observe(canvas);
   addEventListener("resize", size); size(); requestAnimationFrame(loop);
 }
-horizon(document.getElementById("horizon"), { level: 0.7, rise: 0.22 });
-horizon(document.getElementById("horizon2"), { level: 0.78, rise: 0.25 });
+horizon(document.getElementById("horizon"), { level: innerWidth <= 560 ? 0.84 : 0.7, rise: 0.22 });
+horizon(document.getElementById("horizon2"), { level: innerWidth <= 560 ? 0.8 : 0.78, rise: 0.25 });
 
 // ---- Example week: before and after ----
 const WEEK = {
@@ -133,7 +135,7 @@ new IntersectionObserver(([e]) => {
     weekShown = true; showWeek("before");
     if (!reduced) setTimeout(() => auto && showWeek("after"), 2600);
   }
-}, { threshold: .4 }).observe(weekEl);
+}, { threshold: .2 }).observe(weekEl);
 addEventListener("resize", () => {
   const on = tabs.find(b => b.getAttribute("aria-selected") === "true");
   pill.style.width = `${on.offsetWidth}px`; pill.style.transform = `translateX(${on.offsetLeft - 5}px)`;

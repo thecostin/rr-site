@@ -174,17 +174,45 @@ section { position: relative; padding: clamp(100px, 14vw, 180px) var(--pad); }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 
+/* Phones with "remove animations" on still get soft fades and the sunrise; only movement stops. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .logo-arc { stroke-dashoffset: 0; }
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .reveal { transform: none; transition: opacity .8s ease; }
+  .scroll-cue span { animation: none; }
+  .store:hover, .cell:hover { transform: none; }
 }
 
 /* ---------- Small screens ---------- */
 .code pre { scrollbar-width: thin; scrollbar-color: #3a3a3c transparent; }
 @media (max-width: 560px) {
-  .code pre { font-size: 11.5px; padding: 20px 16px 22px; }
-  .stores { flex-direction: column; align-items: center; }
-  .store { width: 100%; max-width: 280px; }
+  section { padding: 88px 20px; }
+  .nav { padding: 14px 20px; }
+  .hero { min-height: 0; align-items: flex-start; padding: 128px 20px 190px; }
+  .hero-text { margin: 0; }
+  .hero h1 { font-size: clamp(34px, 10.2vw, 46px); }
+  .lead { margin-top: 20px; }
+  .scroll-cue { display: none; }
+  .get { padding-top: 0; padding-bottom: 40px; }
+  .stores { flex-direction: column; align-items: center; gap: 12px; }
+  .store { width: 100%; max-width: 300px; }
+  .split { gap: 36px; }
+  .code { border-radius: 18px; }
+  .code pre { font-size: 11px; padding: 16px 14px 18px; white-space: pre-wrap; word-break: break-all; }
+  .week { margin-top: 44px; padding: 22px 16px 26px; border-radius: 24px; }
+  .toggle { margin-bottom: 30px; }
+  .toggle button { padding: 9px 18px; font-size: 14px; }
+  .bars { height: 170px; gap: 7px; }
+  .week-body { gap: 30px; }
+  .stats { gap: 22px 16px; margin-top: 18px; }
+  .week .fine { margin-top: 30px; }
+  .grid { gap: 10px; margin-top: 44px; }
+  .cell { display: grid; grid-template-columns: 26px 1fr; column-gap: 16px; padding: 20px 20px 22px; border-radius: 20px; }
+  .cell svg { grid-row: span 2; width: 24px; height: 24px; margin-top: 1px; }
+  .cell h3 { margin-top: 0; font-size: 17px; }
+  .cell p { margin-top: 4px; font-size: 15px; }
+  .final { min-height: 0; padding: 110px 20px 52svh; align-items: flex-start; }
+  .final-text { margin-top: 0; }
+  .app-icon { width: 84px; height: 84px; border-radius: 22px; margin-bottom: 28px; }
+  .final .lead { margin: 16px auto 32px; }
+  .foot { flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 28px 20px 36px; }
 }
