@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rr: use your phone, don't let it use you</title>
-<meta name="description" content="rr is a home screen that keeps chats and tools open and closes Reels, Shorts and endless feeds. Free and open source.">
+<title>Orra: use your phone, don't let it use you</title>
+<meta name="description" content="Orra is a home screen that keeps chats and tools open and closes Reels, Shorts and endless feeds. Free and open source.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="rr: use your phone, don't let it use you">
+<meta property="og:title" content="Orra: use your phone, don't let it use you">
 <meta property="og:description" content="Chats and tools stay. Reels, Shorts and endless feeds go. Free and open source.">
 <meta property="og:image" content="img/icon-512.png">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
 <body>
 
 <header class="nav">
-  <a class="mark" href="#top" aria-label="rr home"><svg class="logo" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="lw" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffb27a"/></linearGradient></defs><circle cx="30" cy="30" r="26" fill="none" stroke="#3a3a3c" stroke-width="1.8"/><path class="logo-arc" d="M8 44A26 26 0 0 0 52 44" fill="none" stroke="url(#lw)" stroke-width="2.8" stroke-linecap="round"/><path d="M19.4 38.9V29.3c0-4.4 3-6.9 7.4-6.9M33.2 38.9V29.3c0-4.4 3-6.9 7.4-6.9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></a>
+  <a class="mark" href="#top" aria-label="Orra home"><svg class="logo" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="lw" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffb27a"/></linearGradient></defs><circle cx="30" cy="30" r="26" fill="none" stroke="#3a3a3c" stroke-width="1.8"/><path class="logo-arc" d="M8 44A26 26 0 0 0 52 44" fill="none" stroke="url(#lw)" stroke-width="2.8" stroke-linecap="round"/><path d="M19.4 38.9V29.3c0-4.4 3-6.9 7.4-6.9M33.2 38.9V29.3c0-4.4 3-6.9 7.4-6.9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><span class="word">Orra</span></a>
   <nav>
     <a href="#features">Features</a>
     <a href="#open">Open source</a>
@@ -32,7 +32,7 @@
     <canvas id="horizon" aria-hidden="true"></canvas>
     <div class="hero-text">
       <h1 class="reveal">Use your phone.<br><span class="dim">Don't let it use you.</span></h1>
-      <p class="lead reveal">Chats and tools open at once. Reels, Shorts and endless feeds don't. <span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span> turns your phone back into a tool.</p>
+      <p class="lead reveal">Chats and tools open at once. Reels, Shorts and endless feeds don't. Orra turns your phone back into a tool.</p>
     </div>
     <a class="scroll-cue" href="#get" aria-label="Scroll down"><span></span></a>
   </section>
@@ -60,7 +60,7 @@
       <div>
         <p class="eyebrow reveal">Open source</p>
         <h2 class="reveal">Open code.<br><span class="dim">Closed door.</span></h2>
-        <p class="body reveal"><span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span> sees which screen is open so it can close Reels and leave your messages alone. An app with that power should be open to anyone. The whole code opens to everyone with the first release: check it, build it yourself, or ask someone you trust to.</p>
+        <p class="body reveal">Orra sees which screen is open so it can close Reels and leave your messages alone. An app with that power should be open to anyone. The whole code opens to everyone with the first release: check it, build it yourself, or ask someone you trust to.</p>
         <ul class="ticks reveal">
           <li><b>No internet permission.</b> Android itself makes sure nothing leaves the phone.</li>
           <li><b>No account, no tracking, no ads.</b> Your day stays on your phone.</li>
@@ -68,16 +68,16 @@
         </ul>
         <a class="link reveal" data-repo data-later="Code opens with the first release" href="#" rel="noopener">See the code on GitHub <i>→</i></a>
       </div>
-      <figure class="code reveal" aria-label="rr's Android manifest asks for no internet permission">
+      <figure class="code reveal" aria-label="Orra's Android manifest asks for no internet permission">
         <div class="code-bar"><i></i><i></i><i></i><span>AndroidManifest.xml</span></div>
-<pre><code><span class="c">&lt;!-- Some of what rr may do --&gt;</span>
+<pre><code><span class="c">&lt;!-- Some of what Orra may do --&gt;</span>
 <span class="k">&lt;uses-permission</span> <span class="a">name</span>=<span class="s">"PACKAGE_USAGE_STATS"</span><span class="k">/&gt;</span>
 <span class="k">&lt;uses-permission</span> <span class="a">name</span>=<span class="s">"USE_EXACT_ALARM"</span><span class="k">/&gt;</span>
 <span class="k">&lt;uses-permission</span> <span class="a">name</span>=<span class="s">"RECEIVE_BOOT_COMPLETED"</span><span class="k">/&gt;</span>
 
 <span class="c">&lt;!-- What it is not: --&gt;</span>
 <span class="x">&lt;uses-permission name="INTERNET"/&gt;</span>
-<span class="ok">  ✓ not here. rr can't send anything.</span></code></pre>
+<span class="ok">  ✓ not here. Orra can't send anything.</span></code></pre>
       </figure>
     </div>
   </section>
@@ -86,12 +86,12 @@
   <section class="results" id="results">
     <p class="eyebrow center reveal">What changes</p>
     <h2 class="center reveal">Get your<br><span class="dim">hours back.</span></h2>
-    <p class="body center narrow reveal"><span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span> shows where your time goes, honestly, without streaks or badges. Compare a typical week before and after.</p>
+    <p class="body center narrow reveal">Orra shows where your time goes, honestly, without streaks or badges. Compare a typical week before and after.</p>
 
     <div class="week reveal">
       <div class="toggle" role="tablist" aria-label="Choose week">
-        <button role="tab" aria-selected="true" data-week="before">Before <span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span></button>
-        <button role="tab" aria-selected="false" data-week="after">With <span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span></button>
+        <button role="tab" aria-selected="true" data-week="before">Before Orra</button>
+        <button role="tab" aria-selected="false" data-week="after">With Orra</button>
         <span class="toggle-pill" aria-hidden="true"></span>
       </div>
 
@@ -112,14 +112,14 @@
           <div><b data-stat="pickups">0</b><span>pick-ups a day</span></div>
         </div>
       </div>
-      <p class="fine center">Example week, to show how <span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span> reports your time. Your own numbers appear on the Today page.</p>
+      <p class="fine center">Example week, to show how Orra reports your time. Your own numbers appear on the Today page.</p>
     </div>
 
   </section>
 
   <!-- 5. Features -->
   <section class="features" id="features">
-    <p class="eyebrow center reveal">Everything in <span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span></p>
+    <p class="eyebrow center reveal">Everything in Orra</p>
     <h2 class="center reveal">Keep what helps.<br><span class="dim">Lose what pulls.</span></h2>
 
     <div class="grid">
@@ -139,7 +139,7 @@
   <section class="final" id="download">
     <canvas id="horizon2" aria-hidden="true"></canvas>
     <div class="final-text">
-      <img class="app-icon reveal" src="img/icon-512.png" alt="rr app icon" width="112" height="112">
+      <img class="app-icon reveal" src="img/icon-512.png" alt="Orra app icon" width="112" height="112">
       <h2 class="reveal">Download free.<br><span class="dim">Rise today.</span></h2>
       <p class="lead reveal">Take the phone back today. It costs nothing, and it never will.</p>
       <div class="stores reveal" data-clone="stores"></div>
@@ -148,9 +148,9 @@
 </main>
 
 <footer class="foot">
-  <span class="mark"><svg class="logo" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="lw2" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffb27a"/></linearGradient></defs><circle cx="30" cy="30" r="26" fill="none" stroke="#3a3a3c" stroke-width="1.8"/><path class="logo-arc" d="M8 44A26 26 0 0 0 52 44" fill="none" stroke="url(#lw2)" stroke-width="2.8" stroke-linecap="round"/><path d="M19.4 38.9V29.3c0-4.4 3-6.9 7.4-6.9M33.2 38.9V29.3c0-4.4 3-6.9 7.4-6.9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+  <span class="mark"><svg class="logo" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="lw2" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffb27a"/></linearGradient></defs><circle cx="30" cy="30" r="26" fill="none" stroke="#3a3a3c" stroke-width="1.8"/><path class="logo-arc" d="M8 44A26 26 0 0 0 52 44" fill="none" stroke="url(#lw2)" stroke-width="2.8" stroke-linecap="round"/><path d="M19.4 38.9V29.3c0-4.4 3-6.9 7.4-6.9M33.2 38.9V29.3c0-4.4 3-6.9 7.4-6.9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><span class="word">Orra</span></span>
   <span>Made without trackers. <a data-repo data-later="Code opens soon" href="#" rel="noopener">Source code</a></span>
-  <span class="dim">© <span id="year">2026</span> <span class="rr" role="img" aria-label="rr"><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M2 19V9.4c0-4.4 3-6.9 7.4-6.9M15.6 19V9.4c0-4.4 3-6.9 7.4-6.9"/></svg></span></span>
+  <span class="dim">© <span id="year">2026</span> Orra</span>
 </footer>
 
 <script src="script.js"></script>

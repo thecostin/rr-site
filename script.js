@@ -1,8 +1,8 @@
 // ---- Links: change these in one place ----
 const LINKS = {
-  // Empty until rr's code is public: the links say "opens with the first release".
+  // Empty until Orra's code is public: the links say "opens with the first release".
   repo: "",
-  // Empty until rr is on Google Play (app ID app.rr.launcher): the button shows "Soon".
+  // Empty until Orra is on Google Play (app ID app.rr.launcher): the button shows "Soon".
   google: "",
   // Empty until the iPhone app is on the App Store: the button shows "Soon".
   apple: "",
@@ -52,7 +52,7 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
   io.observe(el);
 });
 
-// ---- Horizon: the planet edge with a rising sun, as on rr's home screen ----
+// ---- Horizon: the planet edge with a rising sun, as on Orra's home screen ----
 function horizon(canvas, { level, rise }) {
   const c = canvas.getContext("2d");
   let w, h, dpr, t0 = performance.now(), drawn = false, visible = true;

@@ -50,6 +50,7 @@ h1 .rr path, h2 .rr path { stroke-width: 1.9; }
 .logo { width: 42px; height: 42px; flex: none; }
 .logo-arc { stroke-dasharray: 70; stroke-dashoffset: 70; animation: arc 1.6s var(--ease) .3s forwards; }
 @keyframes arc { to { stroke-dashoffset: 0; } }
+.mark .word { font-weight: 500; letter-spacing: -.02em; }
 .mark:hover .logo-arc { animation: arc-again 1.2s var(--ease); stroke-dashoffset: 0; }
 @keyframes arc-again { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
 .nav nav { display: flex; gap: clamp(14px, 3vw, 36px); align-items: center; font-size: 15px; font-weight: 400; }
