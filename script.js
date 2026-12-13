@@ -6,6 +6,8 @@ const LINKS = {
   google: "",
   // Empty until the iPhone app is on the App Store: the button shows "Soon".
   apple: "",
+  // Where the "notify me" form sends emails (the Cloudflare worker in rr/waitlist).
+  waitlist: "https://api.orraphone.com/waitlist",
 };
 
 // "Remove animations" on a phone: keep fades, counts and the sunrise; stop only continuous motion.
@@ -29,11 +31,53 @@ document.querySelectorAll(".store").forEach(a => {
     a.setAttribute("aria-disabled", "true");
     a.style.cursor = "default";
     a.querySelector(".soon")?.removeAttribute("hidden");
+    // The App Store button opens the waiting-list form under it until the app is out.
+    if (a.dataset.store === "apple" && LINKS.waitlist) {
+      a.removeAttribute("aria-disabled");
+      a.classList.add("waits");
+      a.style.cursor = "pointer";
+      a.setAttribute("role", "button");
+      a.setAttribute("aria-expanded", "false");
+      a.querySelector(".soon").textContent = "Notify me";
+      a.addEventListener("click", () => {
+        const form = a.closest(".stores").parentElement.querySelector(".wait");
+        const open = form.hidden;
+        form.hidden = !open;
+        a.setAttribute("aria-expanded", String(open));
+        if (open) form.querySelector("input[type=email]").focus({ preventScroll: true });
+      });
+    }
   }
   a.addEventListener("pointermove", e => {
     const r = a.getBoundingClientRect();
     a.style.setProperty("--mx", `${e.clientX - r.left}px`);
     a.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+});
+document.querySelectorAll(".wait").forEach(form => {
+  const note = form.querySelector(".wait-note");
+  const button = form.querySelector("button");
+  const say = (text, kind) => { note.textContent = text; note.dataset.kind = kind || ""; };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { say("That email doesn't look right.", "bad"); return; }
+    button.disabled = true; say("Sending…");
+    try {
+      const r = await fetch(LINKS.waitlist, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, website: form.website.value, platform: "ios" }),
+      });
+      if (!r.ok) throw new Error(r.status === 400 ? "email" : r.status === 429 ? "slow" : "server");
+      form.querySelector(".wait-row").remove();
+      form.querySelector(".wait-title").textContent = "You're on the list.";
+      say("We'll write once, when Orra is on the App Store.", "good");
+    } catch (err) {
+      button.disabled = false;
+      say(err.message === "email" ? "That email doesn't look right."
+        : err.message === "slow" ? "Too many tries. Wait a minute."
+        : "Couldn't send. Check your connection and try again.", "bad");
+    }
   });
 });
 document.getElementById("year").textContent = new Date().getFullYear();
